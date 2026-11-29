@@ -34,7 +34,7 @@ public class GameManager : MonoBehaviour
         _guiManager.Init();
 
         // static for playtest, gonna ranomize the rooms later
-        ActiveRoom = _roomManager.RoomPrefabs[RoomNames.Hexagon];
+        ActiveRoom = _roomManager.RoomPrefabs[RoomNames.Shrine];
         _combatManager.SpawnPlaytestEnemies(ActiveRoom.GetComponent<Room>());
     }
 
