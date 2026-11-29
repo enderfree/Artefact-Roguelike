@@ -301,7 +301,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 096898d3015ef0d4db6806720e285cb4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room
-  _name: 0
+  _name: 4
   _playerSpawn: {fileID: 6401917384003410833}
   _enemySpawns:
   - {fileID: 3952495593600140214}
