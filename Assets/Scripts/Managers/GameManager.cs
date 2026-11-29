@@ -6,36 +6,65 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     // Field
-    [SerializeField] private RoomManager _roomManager;
-    [SerializeField] private WeaponRegisterer _weaponRegisterer;
     [SerializeField] private Player _playerStats;
-    [SerializeField] private GUIManager _guiManager;
-    [SerializeField] private CombatManager _combatManager;
+
+    private static GameManager _instance;
 
     private GameObject _activeRoom;
 
     public int WhiteDice;
 
     // MonoBehavior
-    private void Awake()
+    // need to run after OnEnable
+    private void Start()
     {
         Init();
+    }
+
+    private void OnEnable()
+    {
+        CreateSingleton();
+    }
+
+    private void OnDisable()
+    {
+        DestroySingleton();
     }
 
     // Misc
     private void Init()
     {
-        _roomManager.Init();
-        _weaponRegisterer.Init();
+        RoomManager.Instance.Init();
+        WeaponRegisterer.Instance.Init();
         BlessingEffect.Init();
 
         WhiteDice = RollWhiteDice();
         _playerStats.Init();
-        _guiManager.Init();
+        GUIManager.Instance.Init();
 
         // static for playtest, gonna ranomize the rooms later
-        ActiveRoom = _roomManager.RoomPrefabs[RoomNames.Shrine];
-        _combatManager.SpawnPlaytestEnemies(ActiveRoom.GetComponent<Room>());
+        ActiveRoom = RoomManager.Instance.RoomPrefabs[RoomNames.Shrine];
+        CombatManager.Instance.SpawnPlaytestEnemies(ActiveRoom.GetComponent<Room>());
+    }
+
+    private void CreateSingleton()
+    {
+        if (_instance == null)
+        {
+            _instance = this;
+        }
+        else if (_instance != this)
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    private void DestroySingleton()
+    {
+        if (_instance == this)
+        {
+            _instance = null;
+        }
     }
 
     /// <summary>
@@ -81,6 +110,14 @@ public class GameManager : MonoBehaviour
     }
 
     // Getters and Setters
+    public static GameManager Instance
+    {
+        get
+        {
+            return _instance;
+        }
+    }
+
     public GameObject ActiveRoom
     {
         get

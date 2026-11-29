@@ -5,7 +5,6 @@ public class Player: MonoBehaviour, IBlessable
 {
     // Field
     [Header("External References")]
-    [SerializeField] private GameManager _gameManager;
     [SerializeField] private GameObject _weaponHolder;
     [SerializeField] private MyCharacterController _characterController;
 
@@ -48,7 +47,7 @@ public class Player: MonoBehaviour, IBlessable
         _defaultMaxHP = _maxHP;
         AssingInitialLoadout();
         _blessingPerFace = GetEmptyBlessingList();
-        Weapon = Loadout[_gameManager.WhiteDice];
+        Weapon = Loadout[GameManager.Instance.WhiteDice];
     }
 
     private void AssingInitialLoadout()

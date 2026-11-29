@@ -26,6 +26,7 @@ public class GUIManager : MonoBehaviour
     [SerializeField] private List<Button> _fsmOptionButtons;
 
     // Non-Serialized
+    private static GUIManager _instance;
     private const string _emptyOption = "---";
 
     private Button _fsmSelected;
@@ -35,12 +36,16 @@ public class GUIManager : MonoBehaviour
     //// MonoBehavior
     private void OnEnable()
     {
+        CreateSingleton();
+
         Player.OnHPChanged += OnHPChanged;
         Player.OnMaxHPChanged += OnMaxHPChanged;
     }
 
     private void OnDisable()
     {
+        DestroySingleton();
+
         Player.OnHPChanged -= OnHPChanged;
         Player.OnMaxHPChanged -= OnMaxHPChanged;
     }
@@ -58,6 +63,26 @@ public class GUIManager : MonoBehaviour
         
         _hpBar.maxValue = _playerStats.MaxHP;
         _hpBar.value = _playerStats.HP; 
+    }
+
+    private void CreateSingleton()
+    {
+        if (_instance == null)
+        {
+            _instance = this;
+        }
+        else if (_instance != this)
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    private void DestroySingleton()
+    {
+        if (_instance == this)
+        {
+            _instance = null;
+        }
     }
 
     // Face Selection Menu
@@ -211,6 +236,14 @@ public class GUIManager : MonoBehaviour
     }
 
     //// Getters and Setters
+    public static GUIManager Instance
+    {
+        get
+        {
+            return _instance;
+        }
+    }
+
     public Button FSMSelected
     {
         get

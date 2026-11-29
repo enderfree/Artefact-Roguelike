@@ -17,7 +17,6 @@ public class MyCharacterController : MonoBehaviour, ICharacterController
     public Animator PlayerAnimator;
 
     public Player PlayerStats;
-    public GameManager GameManagerScript;
 
     public float MaxGroundSpeed = 10f;
     public float MaxAirSpeed = 5f;
@@ -262,7 +261,7 @@ public class MyCharacterController : MonoBehaviour, ICharacterController
                     {
                         // I'm doing this here instead of in the input listener so it's not constantly assigned
                         PlayerAnimator.speed = PlayerStats.AttackSpeed;
-                        StartCoroutine(GameManagerScript.DoAfterSeconds(() => { AllowInput = false; _moveInput = Vector3.zero; }, LightAttackCommitLineancy));
+                        StartCoroutine(GameManager.Instance.DoAfterSeconds(() => { AllowInput = false; _moveInput = Vector3.zero; }, LightAttackCommitLineancy));
                         moveset.LightAttack();
                     }
                 }
@@ -288,7 +287,7 @@ public class MyCharacterController : MonoBehaviour, ICharacterController
                     {
                         // I'm doing this here instead of in the input listener so it's not constantly assigned
                         PlayerAnimator.speed = PlayerStats.AttackSpeed;
-                        StartCoroutine(GameManagerScript.DoAfterSeconds(() => { AllowInput = false; _moveInput = Vector3.zero; }, HeavyAttackCommitLineancy));
+                        StartCoroutine(GameManager.Instance.DoAfterSeconds(() => { AllowInput = false; _moveInput = Vector3.zero; }, HeavyAttackCommitLineancy));
                         moveset.HeavyAttack();
                     }
                 }

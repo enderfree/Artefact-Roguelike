@@ -13,6 +13,19 @@ public class WeaponRegisterer : MonoBehaviour
     [Header("Prefabs")]
     [SerializeField] private GameObject _defaultWeaponPrefab;
 
+    private static WeaponRegisterer _instance;
+
+    // MonoBehavior
+    private void OnEnable()
+    {
+        CreateSingleton();
+    }
+
+    private void OnDisable()
+    {
+        DestroySingleton();
+    }
+
     // Functions
     public void Init()
     {
@@ -32,5 +45,34 @@ public class WeaponRegisterer : MonoBehaviour
         // temp to test things before animations are shipped
         new Weapon("Default Sword", WeaponNames.DefaultSword, Moveset.Movesets[MovesetNames.Sword], _defaultWeaponPrefab, 5f, typeof(Weapon));
         new Weapon("Default Bow", WeaponNames.DefaultBow, Moveset.Movesets[MovesetNames.Bow], null, 5f, typeof(Weapon));
+    }
+
+    private void CreateSingleton()
+    {
+        if (_instance == null)
+        {
+            _instance = this;
+        }
+        else if (_instance != this)
+        {
+            Destroy(gameObject);
+        }
+    }
+
+    private void DestroySingleton()
+    {
+        if (_instance == this)
+        {
+            _instance = null;
+        }
+    }
+
+    // Getters and Setters
+    public static WeaponRegisterer Instance
+    {
+        get
+        {
+            return _instance;
+        }
     }
 }
