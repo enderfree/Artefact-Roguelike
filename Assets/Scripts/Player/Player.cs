@@ -68,7 +68,7 @@ public class Player: MonoBehaviour, IBlessable
 
     private void Die()
     {
-        // todo
+        UnityEngine.SceneManagement.SceneManager.LoadScene("GameOver");
     }
 
     public static List<List<BlessingEffect>> GetEmptyBlessingList()
