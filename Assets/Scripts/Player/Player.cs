@@ -104,7 +104,7 @@ public class Player: MonoBehaviour, IBlessable
         set
         {
             _maxHP = value;
-            OnMaxHPChanged(_maxHP);
+            OnMaxHPChanged?.Invoke(_maxHP);
         }
     }
 
@@ -130,7 +130,7 @@ public class Player: MonoBehaviour, IBlessable
                 _hp = value;
             }
 
-            OnHPChanged(_hp);
+            OnHPChanged?.Invoke(_hp);
         }
     }
 

@@ -13,9 +13,16 @@ public class Enemy : MonoBehaviour, IBlessable
     [SerializeField] private float _movementSpeed;
     [SerializeField] private float _damage;
 
+    public delegate void EnemyDeath(GameObject enemyObject);
+    public static event EnemyDeath OnEnemyDeath;
+
     // Functions
     private void Die()
     {
+        // animation
+
+        OnEnemyDeath?.Invoke(gameObject);
+
         Destroy(gameObject);
     }
 

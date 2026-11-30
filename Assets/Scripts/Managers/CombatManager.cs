@@ -7,17 +7,23 @@ public class CombatManager : MonoBehaviour
     // Fields
     [SerializeField] private List<GameObject> _playtestPopulation;
 
+    private List<GameObject> _activeEnemies = new List<GameObject>();
+
     private static CombatManager _instance;
 
     // Monobehavior
     private void OnEnable()
     {
         CreateSingleton();
+
+        Enemy.OnEnemyDeath += OnEnemyDeath;
     }
 
     private void OnDisable()
     {
         DestroySingleton();
+
+        Enemy.OnEnemyDeath -= OnEnemyDeath;
     }
 
     // my functions
@@ -48,8 +54,21 @@ public class CombatManager : MonoBehaviour
             if (_playtestPopulation.Count == 0) break;
 
             int rand = Random.Range(0, _playtestPopulation.Count);
-            Instantiate(_playtestPopulation[rand], enemySpawm.position, enemySpawm.rotation);
+            _activeEnemies.Add(Instantiate(_playtestPopulation[rand], enemySpawm.position, enemySpawm.rotation));
             _playtestPopulation.RemoveAt(rand);
+        }
+    }
+
+    // Events
+    private void OnEnemyDeath(GameObject dyingEnemy)
+    {
+        if (_activeEnemies.Remove(dyingEnemy))
+        {
+            if (_activeEnemies.Count == 0)
+            {
+                GameManager.Instance.ClearStaticFields();
+                UnityEngine.SceneManagement.SceneManager.LoadScene("GameOver");
+            }
         }
     }
 
