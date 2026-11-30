@@ -67,6 +67,7 @@ public class CombatManager : MonoBehaviour
             if (_activeEnemies.Count == 0)
             {
                 GameManager.Instance.ClearStaticFields();
+                GameOverManager.Won = true;
                 UnityEngine.SceneManagement.SceneManager.LoadScene("GameOver");
             }
         }

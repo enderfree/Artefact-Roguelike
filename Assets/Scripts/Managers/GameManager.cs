@@ -73,7 +73,7 @@ public class GameManager : MonoBehaviour
         Weapon.Weapons.Clear();
         BlessingEffect.EffectPerRarity.Clear();
 
-        Blessing.Blessings.Clear();
+        // Blessing.Blessings.Clear();
     }
 
     /// <summary>

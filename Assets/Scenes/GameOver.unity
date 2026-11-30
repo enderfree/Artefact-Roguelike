@@ -1394,6 +1394,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f3f2b50afdb544438fa226fe5625911, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  _gameoverText: {fileID: 2093749932}
+  _victoryMessage: Victory
+  _defeatMessage: Game Over
 --- !u!4 &1173609995
 Transform:
   m_ObjectHideFlags: 0
