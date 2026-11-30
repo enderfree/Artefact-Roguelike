@@ -67,6 +67,10 @@ public class Player: MonoBehaviour, IBlessable
 
     private void Die()
     {
+        // animation
+
+        GameManager.Instance.ClearStaticFields();
+
         UnityEngine.SceneManagement.SceneManager.LoadScene("GameOver");
     }
 

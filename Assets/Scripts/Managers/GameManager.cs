@@ -67,6 +67,15 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public void ClearStaticFields()
+    {
+        Moveset.Movesets.Clear();
+        Weapon.Weapons.Clear();
+        BlessingEffect.EffectPerRarity.Clear();
+
+        Blessing.Blessings.Clear();
+    }
+
     /// <summary>
     /// this returns 6 numbers and can be used raw as indexes
     /// </summary>
