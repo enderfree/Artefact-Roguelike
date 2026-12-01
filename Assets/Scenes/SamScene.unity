@@ -636,11 +636,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 19f25747a7f67874b8d38475d211d3c2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  _roomManager: {fileID: 1039866069}
-  _weaponRegisterer: {fileID: 718224512}
   _playerStats: {fileID: 1858165042}
-  _guiManager: {fileID: 1240477761}
-  _combatManager: {fileID: 1410216130}
   WhiteDice: 0
 --- !u!4 &755024000
 Transform:
@@ -1770,6 +1766,10 @@ PrefabInstance:
     - target: {fileID: 2160496949435205455, guid: da8f976b544aa994c8e61552e2139007, type: 3}
       propertyPath: _movementSpeed
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2160496949435205455, guid: da8f976b544aa994c8e61552e2139007, type: 3}
+      propertyPath: _knockbackPower
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 2160496949435205455, guid: da8f976b544aa994c8e61552e2139007, type: 3}
       propertyPath: _characterController

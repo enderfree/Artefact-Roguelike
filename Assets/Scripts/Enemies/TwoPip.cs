@@ -57,6 +57,7 @@ public class TwoPip : Enemy
                 if (hit.collider != null && hit.collider.gameObject.TryGetComponent<IBlessable>(out IBlessable blessable))
                 {
                     blessable.HP -= Damage * Time.fixedDeltaTime;
+                    blessable.ApplyIncomingKnockback(gameObject, Knockback);
                 }
             }
         }

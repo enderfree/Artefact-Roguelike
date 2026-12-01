@@ -14,6 +14,7 @@ public class Player: MonoBehaviour, IBlessable
     [SerializeField] private float _hp;
     [SerializeField] private float _attackSpeed;
     [SerializeField] private float _movementSpeed;
+    [SerializeField] private float _knockbackPower;
 
     private Weapon _weapon;
     private GameObject _weaponInstance;
@@ -84,6 +85,16 @@ public class Player: MonoBehaviour, IBlessable
             new List<BlessingEffect>(),
             new List<BlessingEffect>()
         };
+    }
+
+    public void ApplyIncomingKnockback(GameObject attacker, float knockblackStrength)
+    {
+        if (gameObject.TryGetComponent<Rigidbody>(out Rigidbody recieverRB))
+        {
+            Vector3 knockbackDirection = (gameObject.transform.position - attacker.transform.position).normalized;
+
+            recieverRB.AddForce(knockbackDirection * knockblackStrength, ForceMode.Impulse);
+        }
     }
 
     // Getter and Setter
@@ -166,6 +177,18 @@ public class Player: MonoBehaviour, IBlessable
             _characterController.MaxGroundSpeed *= _movementSpeed;
             _characterController.MaxAirSpeed *= _movementSpeed;
             _characterController.MaxRunSpeed *= _movementSpeed;
+        }
+    }
+
+    public virtual float Knockback
+    {
+        get
+        {
+            return _knockbackPower;
+        }
+        set
+        {
+            _knockbackPower = value;
         }
     }
 

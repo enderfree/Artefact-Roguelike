@@ -6,7 +6,7 @@ public class MeleeHurtBox : MonoBehaviour
 {
     // Fields
     [SerializeField] float _onHitCameraShakeStrength;
-    [SerializeField] float _heavyAttackDamageMtpl;
+    [SerializeField] float _heavyAttackMtpl;
 
     private Player _player;
     private CinemachineImpulseSource _mainCameraImpulseSource;
@@ -65,20 +65,26 @@ public class MeleeHurtBox : MonoBehaviour
             enemyAnimator.speed = enemyAnimatorSpeed;
         }
 
-        ApplyDamage(enemy);
+        ApplyDamageAndKnockback(enemy);
     }
 
-    private void ApplyDamage(Enemy enemy)
+    private void ApplyDamageAndKnockback(Enemy enemy)
     {
         float damage = _player.Damage;
+        float knockback = _player.Knockback;
 
         // made a switch case in case we want more things that deal extra damage later
         switch (_player.Weapon.Moveset.OnGoingAttack)
         {
-            case AttackTypes.Heavy: damage *= _heavyAttackDamageMtpl; break;
-            default: break;
+            case AttackTypes.Heavy: 
+                damage *= _heavyAttackMtpl;
+                knockback *= _heavyAttackMtpl;
+                break;
+            default: 
+                break;
         }
 
         enemy.HP -= damage;
+        enemy.ApplyIncomingKnockback(_player.gameObject, knockback);
     }
 }

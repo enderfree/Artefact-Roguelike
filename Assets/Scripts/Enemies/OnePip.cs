@@ -34,6 +34,8 @@ public class OnePip : Enemy
         if (collision.gameObject.TryGetComponent<Player>(out Player playerStats))
         {
             playerStats.HP -= Damage;
+            // no need to apply knockback on the player since the physics material takes care
+            // of imparting velocity and it is very funny
         }
     }
 

@@ -4,5 +4,6 @@ public enum PlayerStatNames
     AttackDamage, 
     Health, 
     Range, 
-    Speed
+    Speed, 
+    Knockback
 }

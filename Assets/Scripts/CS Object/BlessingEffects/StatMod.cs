@@ -37,6 +37,9 @@ public class StatMod : BlessingEffect
             case PlayerStatNames.AttackDamage:
                 target.Damage *= Multiplyer;
                 break;
+            case PlayerStatNames.Knockback:
+                target.Knockback *= Multiplyer;
+                break;
             default: 
                 Debug.Log("StatMod/ApplyEffect: Blessing modifies an unhandled stat.");
                 break;
@@ -59,6 +62,9 @@ public class StatMod : BlessingEffect
                 break;
             case PlayerStatNames.AttackDamage:
                 target.Damage /= Multiplyer;
+                break;
+            case PlayerStatNames.Knockback:
+                target.Knockback /= Multiplyer;
                 break;
             default:
                 Debug.Log("StatMod/RemoveEffect: Blessing modifies an unhandled stat.");

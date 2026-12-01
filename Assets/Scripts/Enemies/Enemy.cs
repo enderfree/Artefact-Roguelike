@@ -12,11 +12,24 @@ public class Enemy : MonoBehaviour, IBlessable
     [SerializeField] private float _attackSpeed;
     [SerializeField] private float _movementSpeed;
     [SerializeField] private float _damage;
+    [SerializeField] private float _knockbackPower;
+    // how affected by knockback they are
+    [SerializeField] private float _knockbackMultiplyer;
 
     public delegate void EnemyDeath(GameObject enemyObject);
     public static event EnemyDeath OnEnemyDeath;
 
     // Functions
+    public virtual void ApplyIncomingKnockback(GameObject attacker, float knockblackStrength)
+    {
+        if (gameObject.TryGetComponent<Rigidbody>(out Rigidbody recieverRB))
+        {
+            Vector3 knockbackDirection = (gameObject.transform.position - attacker.transform.position).normalized;
+
+            recieverRB.AddForce(knockbackDirection * knockblackStrength * KnockbackMultipliyer, ForceMode.Impulse);
+        }
+    }
+
     private void Die()
     {
         // animation
@@ -99,6 +112,30 @@ public class Enemy : MonoBehaviour, IBlessable
         set
         {
             _movementSpeed = value;
+        }
+    }
+
+    public virtual float Knockback
+    {
+        get
+        {
+            return _knockbackPower;
+        }
+        set
+        {
+            _knockbackPower = value;
+        }
+    }
+
+    public virtual float KnockbackMultipliyer
+    {
+        get
+        {
+            return _knockbackMultiplyer;
+        }
+        set
+        {
+            _knockbackMultiplyer = value;
         }
     }
 

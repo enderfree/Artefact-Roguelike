@@ -181,10 +181,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   _name: 1
-  _maxHP: 2
-  _hp: 2
+  _maxHP: 10
+  _hp: 10
   _attackSpeed: 1
   _movementSpeed: 4
   _damage: 10
+  _knockbackPower: 0
+  _knockbackMultiplyer: 10
   _rb: {fileID: 798275760282938106}
   _animator: {fileID: 2375943438474540488}

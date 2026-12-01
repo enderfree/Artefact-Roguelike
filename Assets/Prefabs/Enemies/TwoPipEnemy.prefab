@@ -218,6 +218,8 @@ MonoBehaviour:
   _attackSpeed: 1
   _movementSpeed: 2
   _damage: 40
+  _knockbackPower: 1000
+  _knockbackMultiplyer: 1
   _animator: {fileID: 7338741240395302677}
   _lr: {fileID: 4633669514096895197}
   _laserHeightAdjustment: {x: 0, y: 1, z: 0}
