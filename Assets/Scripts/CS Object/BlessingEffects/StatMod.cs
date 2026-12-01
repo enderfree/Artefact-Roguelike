@@ -4,22 +4,46 @@ using UnityEngine;
 
 public class StatMod : BlessingEffect
 {
+    // field
+
+    /// <summary>
+    /// Which stat is being targetted
+    /// </summary>
     private PlayerStatNames _targetedStat;
+
+    /// <summary>
+    /// by how much is this stat being modified
+    /// </summary>
     private float _multiplyer;
 
+    // Constructor
+
+    /// <summary>
+    /// Assing default values and send it to BlessingEffect to make it registered there too
+    /// </summary>
+    /// <param name="targetedStat">which stat will be modified</param>
+    /// <param name="multiplyer">by how much will this stat be modified</param>
+    /// <param name="validFaces">which faces are valid for this blessing</param>
+    /// <param name="mustBeOn">on how many faces must this effect be on</param>
+    /// <param name="canBeOn">on how many faces can this effect be on</param>
     public StatMod(PlayerStatNames targetedStat, float multiplyer, List<int> validFaces, int mustBeOn, int canBeOn) : base(
         BlessingEffectNames.StatMod, 
         targetedStat.ToString() + (multiplyer < 1 ? "Down!": "Up!"),
         (multiplyer < 1 ? BlessingRarities.Curse : BlessingRarities.Boon), 
         validFaces, 
         mustBeOn, 
-        canBeOn, 
-        typeof(StatMod))
+        canBeOn)
     {
         _targetedStat = targetedStat;
         _multiplyer = multiplyer;
     }
 
+    // functions
+
+    /// <summary>
+    /// Multiply the appropriate stat by the multiplyer
+    /// </summary>
+    /// <param name="target">who recieve this effect</param>
     public override void ApplyEffect(IBlessable target)
     {
         switch (TargetedStat)
@@ -46,6 +70,10 @@ public class StatMod : BlessingEffect
         }
     }
 
+    /// <summary>
+    /// Divide the appropriate stat by the multiplyer
+    /// </summary>
+    /// <param name="target">who is freed from this effect</param>
     public override void RemoveEffect(IBlessable target)
     {
         switch (TargetedStat)
@@ -72,6 +100,11 @@ public class StatMod : BlessingEffect
         }
     }
 
+    // Getters and Setters
+
+    /// <summary>
+    /// Which stat will this modify
+    /// </summary>
     public PlayerStatNames TargetedStat
     {
         get
@@ -80,6 +113,9 @@ public class StatMod : BlessingEffect
         }
     }
 
+    /// <summary>
+    /// by how much will the targetted stat be modified
+    /// </summary>
     public float Multiplyer
     {
         get
