@@ -3,7 +3,6 @@ using UnityEngine;
 public class TwoPip : Enemy
 {
     // Field
-    [SerializeField] private Animator _animator;
     [SerializeField] private LineRenderer _lr;
     [SerializeField] private Vector3 _laserHeightAdjustment;
     [SerializeField] private float _laserMaxRange;

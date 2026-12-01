@@ -4,7 +4,6 @@ public class OnePip : Enemy
 {
     // Fields
     [SerializeField] private Rigidbody _rb;
-    [SerializeField] private Animator _animator;
 
     private Transform _playerTransform;
 

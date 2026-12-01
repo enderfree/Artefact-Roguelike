@@ -15,6 +15,7 @@ public class Enemy : MonoBehaviour, IBlessable
     [SerializeField] private float _knockbackPower;
     // how affected by knockback they are
     [SerializeField] private float _knockbackMultiplyer;
+    [SerializeField] protected Animator _animator;
 
     public delegate void EnemyDeath(GameObject enemyObject);
     public static event EnemyDeath OnEnemyDeath;
@@ -30,10 +31,8 @@ public class Enemy : MonoBehaviour, IBlessable
         }
     }
 
-    private void Die()
+    public virtual void Die()
     {
-        // animation
-
         OnEnemyDeath?.Invoke(gameObject);
 
         Destroy(gameObject);
@@ -74,8 +73,7 @@ public class Enemy : MonoBehaviour, IBlessable
         {
             if (value <= 0f)
             {
-                //_hp = 0f;
-                Die();
+                _animator.SetTrigger("Death");
             }
             else if (value > MaxHP)
             {
@@ -83,6 +81,11 @@ public class Enemy : MonoBehaviour, IBlessable
             }
             else
             {
+                if (value < _hp)
+                {
+                    _animator.SetTrigger("Hurt");
+                }
+
                 _hp = value;
             }
         }
