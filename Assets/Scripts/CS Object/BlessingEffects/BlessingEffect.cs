@@ -1,6 +1,10 @@
 using System;
 using System.Collections.Generic;
 
+/// <summary>
+/// Effect provided by blessings. 
+/// They must be applied to specfic dice sides and can affect any IBlessable
+/// </summary>
 public abstract class BlessingEffect
 {
     // Fields

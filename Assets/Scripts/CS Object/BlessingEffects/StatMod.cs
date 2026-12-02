@@ -1,7 +1,9 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// This Blessing/Curse effect can modify stats by a multiplyer
+/// </summary>
 public class StatMod : BlessingEffect
 {
     // field
