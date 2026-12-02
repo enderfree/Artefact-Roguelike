@@ -43,8 +43,8 @@ public class WeaponRegisterer : MonoBehaviour
     private void RegisterWeapons()
     {
         // temp to test things before animations are shipped
-        new Weapon("Default Sword", WeaponNames.DefaultSword, Moveset.Movesets[MovesetNames.Sword], _defaultWeaponPrefab, 5f, typeof(Weapon));
-        new Weapon("Default Bow", WeaponNames.DefaultBow, Moveset.Movesets[MovesetNames.Bow], null, 5f, typeof(Weapon));
+        new Weapon("Default Sword", WeaponNames.DefaultSword, Moveset.Movesets[MovesetNames.Sword], _defaultWeaponPrefab, 5f);
+        new Weapon("Default Bow", WeaponNames.DefaultBow, Moveset.Movesets[MovesetNames.Bow], null, 5f);
     }
 
     private void CreateSingleton()
