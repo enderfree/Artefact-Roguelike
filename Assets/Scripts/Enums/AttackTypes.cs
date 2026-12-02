@@ -4,7 +4,9 @@
 /// </summary>
 public enum AttackTypes
 {
-    // None signifies that no attack is currently being performed
+    /// <summary>
+    /// None signifies that no attack is currently being performed
+    /// </summary>
     None,
     Light, 
     Heavy
