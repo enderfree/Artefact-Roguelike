@@ -3,62 +3,190 @@ using UnityEngine.InputSystem;
 using Unity.Cinemachine;
 using KinematicCharacterController;
 using System;
-using System.Diagnostics.Tracing;
 
+/// <summary>
+/// Player input logic and movement options
+/// </summary>
 [RequireComponent(typeof(KinematicCharacterMotor))]
 public class MyCharacterController : MonoBehaviour, ICharacterController
 {
+    /// <summary>
+    /// Move action input reference
+    /// </summary>
     public InputActionReference MoveAction;
+
+    /// <summary>
+    /// Jump action input reference
+    /// </summary>
     public InputActionReference JumpAction;
+
+    /// <summary>
+    /// Sprint action input reference
+    /// </summary>
     public InputActionReference SprintAction;
+
+    /// <summary>
+    /// Light attack action input reference
+    /// </summary>
     public InputActionReference AttackAction;
+
+    /// <summary>
+    /// Heavy attack action input reference
+    /// </summary>
     public InputActionReference HeavyAttackAction;
+
+    /// <summary>
+    /// The player's cinemachine
+    /// </summary>
     public CinemachineOrbitalFollow PlayerCamera;
+
+    /// <summary>
+    /// The player's animator
+    /// </summary>
     public Animator PlayerAnimator;
 
+    /// <summary>
+    /// A reference to the player's stat class
+    /// </summary>
     public Player PlayerStats;
 
+    /// <summary>
+    /// Max speed when walking
+    /// </summary>
     public float MaxGroundSpeed = 10f;
+
+    /// <summary>
+    /// Max speed when in the air
+    /// </summary>
     public float MaxAirSpeed = 5f;
+
+    /// <summary>
+    /// Max speed when running
+    /// </summary>
     public float MaxRunSpeed = 15f;
 
+    /// <summary>
+    /// the rate at which the player accelerates while walking
+    /// </summary>
     public float GroundAcceleration = 5f;
+
+    /// <summary>
+    /// the rate at which the player accelerates while in the air
+    /// </summary>
     public float AirAcceleration = 2f;
+
+    /// <summary>
+    /// the rate at which the player accelerates while running
+    /// </summary>
     public float RunAcceleration = 9f;
 
+    /// <summary>
+    /// The strenght of the player's jump
+    /// </summary>
     public float JumpStrength = 10f;
+
+    /// <summary>
+    /// prejump stuff so we are less pixel perfect so jumping is less frustrating
+    /// </summary>
     public float JumpBuffer = 0f;
+
+    /// <summary>
+    /// postjump stuff so we are less pixel perfect so jumping is less frustrating
+    /// </summary>
     public float CoyoteTime = 0f;
 
+    /// <summary>
+    /// the rate at which we can turn
+    /// </summary>
     public float RotationRate = 5f;
 
+    /// <summary>
+    /// not 9.2N somehow
+    /// </summary>
     public Vector3 Gravity = new Vector3(0, -10, 0);
 
+    /// <summary>
+    /// how long to wait after a Light Attack Input before blocking input
+    /// </summary>
     public float LightAttackCommitLineancy;
+
+    /// <summary>
+    /// how long to wait after a Heavy Attack Input before blocking input
+    /// </summary>
     public float HeavyAttackCommitLineancy;
 
+    /// <summary>
+    /// The move input translated from its Vector2 to a Vector3
+    /// </summary>
     private Vector3 _moveInput;
+
+    /// <summary>
+    /// The look input translated from its Vector2 to a Vector3
+    /// </summary>
     private Vector3 _lookInput;
+
+    /// <summary>
+    /// If the jump button is pressed (from float to bool)
+    /// </summary>
     private bool _jumpPressed;
+
+    /// <summary>
+    /// If the sprint button is pressed (from float to bool)
+    /// </summary>
     private bool _sprintPressed;
+
+    /// <summary>
+    /// If the light attack button is pressed (from float to bool)
+    /// </summary>
     private bool _attackPressed;
+
+    /// <summary>
+    /// If the heavy attack button is pressed (from float to bool)
+    /// </summary>
     private bool _heavyAttackPressed;
 
+    /// <summary>
+    /// If the player jumped this frame
+    /// </summary>
     private bool _hasJumpedThisFrame;
+
+    /// <summary>
+    /// time since player jumped
+    /// </summary>
     private float _timeSinceJumpRequested = Mathf.Infinity;
+
+    /// <summary>
+    /// time since the player was last grounded
+    /// </summary>
     private float _timeSinceGrounded = Mathf.Infinity;
 
+    /// <summary>
+    /// A reference to the kinematic character motor
+    /// </summary>
     private KinematicCharacterMotor _kinematicMotor;
 
+    /// <summary>
+    /// Are inputs currently allowed
+    /// </summary>
     [NonSerialized] public bool AllowInput = true;
 
     // MonoBehavior
+
+    /// <summary>
+    /// Init on start
+    /// </summary>
     private void Start()
     {
         Initialize();
     }
 
     // ICharacterController
+
+    /// <summary>
+    /// Turn the character based on the camera position
+    /// </summary>
+    /// <param name="currentRotation">the current angle of the character</param>
+    /// <param name="deltaTime">how much time passed since the last loop call</param>
     public void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
     {
         if (_lookInput == Vector3.zero) return;
@@ -68,6 +196,11 @@ public class MyCharacterController : MonoBehaviour, ICharacterController
         currentRotation = Quaternion.LookRotation(targetLookDirection, _kinematicMotor.CharacterUp);
     }
 
+    /// <summary>
+    /// move the player
+    /// </summary>
+    /// <param name="currentVelocity">the player's current velocity</param>
+    /// <param name="deltaTime">how much time passed since the last loop call</param>
     public void UpdateVelocity(ref Vector3 currentVelocity, float deltaTime)
     {
         if (_kinematicMotor.GroundingStatus.IsStableOnGround)
@@ -82,21 +215,36 @@ public class MyCharacterController : MonoBehaviour, ICharacterController
         ApplyJumping(ref currentVelocity, deltaTime);
     }
 
+    /// <summary>
+    /// Update inpits before character update
+    /// </summary>
+    /// <param name="deltaTime">how much time passed since the last loop call</param>
     public void BeforeCharacterUpdate(float deltaTime)
     {
         UpdateInputs();
     }
 
+    /// <summary>
+    /// Process Jump Post Update... post update...
+    /// </summary>
+    /// <param name="deltaTime">how much time passed since the last loop call</param>
     public void AfterCharacterUpdate(float deltaTime)
     {
         ProcessJumpPostUpdate(deltaTime);
     }
 
+    /// <summary>
+    /// All colliders are valis colliders
+    /// </summary>
+    /// <param name="coll">the collider of what's colliding with us</param>
+    /// <returns>true</returns>
     public bool IsColliderValidForCollisions(Collider coll)
     {
         return true;
     }
 
+    // I don't use the rest of the functions from this interface,
+    // so I wont comment them so they keep their default XML
     public void OnDiscreteCollisionDetected(Collider hitCollider)
     {
     }
@@ -118,11 +266,19 @@ public class MyCharacterController : MonoBehaviour, ICharacterController
     }
 
     // Kaermak
+
+    /// <summary>
+    /// Initialize default values
+    /// </summary>
     private void Initialize()
     {
         _kinematicMotor = GetComponent<KinematicCharacterMotor>();
         _kinematicMotor.CharacterController = this;
     }
+
+    /// <summary>
+    /// Update all of the variable we use for inputs
+    /// </summary>
     private void UpdateInputs()
     {
         if (!AllowInput) return;
@@ -149,18 +305,11 @@ public class MyCharacterController : MonoBehaviour, ICharacterController
         HeavyAttackPressed = (HeavyAttackAction.action.ReadValue<float>() > 0);
     }
 
-    private Quaternion GetCameraPlanarRotation(Quaternion cameraRotation)
-    {
-        Vector3 cameraPlanarDirection = Vector3.ProjectOnPlane(cameraRotation * Vector3.forward, _kinematicMotor.CharacterUp).normalized;
-
-        if (cameraPlanarDirection.sqrMagnitude > 0)
-        {
-            cameraPlanarDirection = Vector3.ProjectOnPlane(cameraRotation * Vector3.up, _kinematicMotor.CharacterUp).normalized;
-        }
-
-        return Quaternion.LookRotation(cameraPlanarDirection, _kinematicMotor.CharacterUp);
-    }
-
+    /// <summary>
+    /// Handles ground movement
+    /// </summary>
+    /// <param name="currentVelocity">the player's current velocity</param>
+    /// <param name="deltaTime">how much time passed since the last loop call</param>
     private void GroundMovement(ref Vector3 currentVelocity, float deltaTime)
     {
         float maxSpeed = MaxGroundSpeed;
@@ -176,6 +325,11 @@ public class MyCharacterController : MonoBehaviour, ICharacterController
         currentVelocity = Vector3.Lerp(currentVelocity, targetVelocity, deltaTime * acceleration);
     }
 
+    /// <summary>
+    /// Handles in air movement
+    /// </summary>
+    /// <param name="currentVelocity">the player's current velocity</param>
+    /// <param name="deltaTime">how much time passed since the last loop call</param>
     private void AirMovement(ref Vector3 currentVelocity, float deltaTime)
     {
         if (_moveInput.sqrMagnitude > 0)
@@ -191,6 +345,11 @@ public class MyCharacterController : MonoBehaviour, ICharacterController
         currentVelocity += Gravity * deltaTime;
     }
 
+    /// <summary>
+    /// Check if we're allowed to jump. If so, jump. 
+    /// </summary>
+    /// <param name="currentVelocity">the player's current velocity</param>
+    /// <param name="deltaTime">how much time passed since the last loop call</param>
     private void ApplyJumping(ref Vector3 currentVelocity, float deltaTime)
     {
         _hasJumpedThisFrame = false;
@@ -214,6 +373,10 @@ public class MyCharacterController : MonoBehaviour, ICharacterController
         _timeSinceJumpRequested += deltaTime;
     }
 
+    /// <summary>
+    /// Update a few variables relating to the grounded status
+    /// </summary>
+    /// <param name="deltaTime">how much time passed since the last loop call</param>
     protected void ProcessJumpPostUpdate(float deltaTime)
     {
         // If we're on a ground surface, we are allowed to jump, so set timeSinceLastAbleToJump to 0
@@ -233,16 +396,13 @@ public class MyCharacterController : MonoBehaviour, ICharacterController
     }
 
     // My Functions!
+    
+    // Getters and Setters
+
     /// <summary>
-    /// This function should be called after inputs have been assigned to variables and 
-    /// if an attack button was pressed. It the looks for comboes and calles the proper 
-    /// action from the weapon's moveset. 
+    /// Return if the light attack is currently pressed. 
+    /// On set, if the new value is true and the old was not, perform the attack. 
     /// </summary>
-    private void CombatListener()
-    {
-
-    }
-
     private bool AttackPressed
     {
         get
@@ -269,6 +429,10 @@ public class MyCharacterController : MonoBehaviour, ICharacterController
         }
     }
 
+    /// <summary>
+    /// Return if the heavy attack is currently pressed. 
+    /// On set, if the new value is true and the old was not, perform the attack. 
+    /// </summary>
     private bool HeavyAttackPressed
     {
         get
