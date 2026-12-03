@@ -1,6 +1,9 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+/// <summary>
+/// Contains the fields all rooms should have
+/// </summary>
 public class Room : MonoBehaviour
 {
     // Fields
