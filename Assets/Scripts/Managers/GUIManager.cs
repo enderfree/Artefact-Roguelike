@@ -2,55 +2,118 @@ using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
-using UnityEngine.ProBuilder;
 using UnityEngine.UI;
+using static Enemy;
 
+/// <summary>
+/// This manage manages the in game graphical interface
+/// </summary>
 public class GUIManager : MonoBehaviour
 {
     //// Fields
+
+    /// <summary>
+    /// A reference to the player
+    /// </summary>
+    
+    // the XML comment must be above the header to work for some reasons
     [Header("Outside Scripts")]
     [SerializeField] private Player _playerStats;
+
+    /// <summary>
+    /// A reference to the YesNoMenuManager. 
+    /// Lets you make Yes/No popups. 
+    /// </summary>
     [SerializeField] private YesNoMenuManager _yesNoMenuManager;
+
+    /// <summary>
+    /// A reference to the ConfirmationMenuManager. 
+    /// Allows to make a popup to confirm dice faces/loadout. 
+    /// </summary>
     [SerializeField] private ConfirmationMenuManager _confirmationSelectionMenuManager;
 
+    /// <summary>
+    /// The menu panel is a panel at the center of the game screen. 
+    /// </summary>
     [Header("Hud Sections")]
     // the yes/no panel is not a child of the menu panel
     [SerializeField] private GameObject _menuPanel;
+
+    /// <summary>
+    /// The panel containing the menu that allows editing dice faces
+    /// </summary>
     [SerializeField] private GameObject _faceSelectionMenu;
 
+    /// <summary>
+    /// The player's HP bar
+    /// </summary>
     [Header("Hud Ojects")]
     [SerializeField] private Slider _hpBar;
+
+    /// <summary>
+    /// A list of the buttons containing your loadout in the Face Selection Menu
+    /// </summary>
     // Should always be 6
     [SerializeField] private List<Button> _fsmLoadoutButtons;
+
+    /// <summary>
+    /// A list of the buttons containing your available options in the Face Selection Menu
+    /// </summary>
     // Should always be 6
     [SerializeField] private List<Button> _fsmOptionButtons;
 
     // Non-Serialized
+
+    /// <summary>
+    /// GUIManager is a singleton
+    /// </summary>
     private static GUIManager _instance;
+
+    /// <summary>
+    /// The text to be displayed if an option is null
+    /// </summary>
     private const string _emptyOption = "---";
 
+    /// <summary>
+    /// The currently selected Face Selection Menu button
+    /// </summary>
     private Button _fsmSelected;
+
+    /// <summary>
+    /// The list of BlessingEffects to suggest to the player in the Face Selection Menu
+    /// </summary>
     private List<BlessingEffect> _fsmOptions;
+
+    /// <summary>
+    /// The pending selection in the Face Selection Menu
+    /// </summary>
     private List<List<BlessingEffect>> _fsmTempSelections;
 
     //// MonoBehavior
+
+    /// <summary>
+    /// Create Singleton and Subscribe to events on Enable
+    /// </summary>
     private void OnEnable()
     {
         CreateSingleton();
-
-        Player.OnHPChanged += OnHPChanged;
-        Player.OnMaxHPChanged += OnMaxHPChanged;
+        SubscribeToEvents();
     }
 
+    /// <summary>
+    /// Unsubscribe to events and Destroy Singleton on Disable
+    /// </summary>
     private void OnDisable()
     {
         DestroySingleton();
-
-        Player.OnHPChanged -= OnHPChanged;
-        Player.OnMaxHPChanged -= OnMaxHPChanged;
+        UnsubscribeFromEvents();
     }
 
     //// My Functions
+    
+    /// <summary>
+    /// Set things to their default state (set defaults and hide some menues)
+    /// </summary>
     public void Init()
     {
         _fsmTempSelections = Player.GetEmptyBlessingList();
@@ -65,6 +128,9 @@ public class GUIManager : MonoBehaviour
         _hpBar.value = _playerStats.HP; 
     }
 
+    /// <summary>
+    /// Create the singleton instance and prevent the creation of other ones. 
+    /// </summary>
     private void CreateSingleton()
     {
         if (_instance == null)
@@ -77,6 +143,9 @@ public class GUIManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Flush the current singleton instance.
+    /// </summary>
     private void DestroySingleton()
     {
         if (_instance == this)
@@ -85,9 +154,30 @@ public class GUIManager : MonoBehaviour
         }
     }
 
-    // Face Selection Menu
     /// <summary>
-    /// Initialize this menu
+    /// Listen to the Player's HP and MaxHP changes to ajust the HP bar in consequence
+    /// </summary>
+    private void SubscribeToEvents()
+    {
+        Player.OnHPChanged += OnHPChanged;
+        Player.OnMaxHPChanged += OnMaxHPChanged;
+    }
+
+    /// <summary>
+    /// Unsubscribe as to not make duplicate events when the object is reenabled. 
+    /// </summary>
+    private void UnsubscribeFromEvents()
+    {
+        Player.OnHPChanged -= OnHPChanged;
+        Player.OnMaxHPChanged -= OnMaxHPChanged;
+    }
+
+    // Face Selection Menu
+
+    /// <summary>
+    /// Set _fsmTempSelections to an empty list as no selections were made before the menu was opened. 
+    /// Fill the loadout and options to be displayed. 
+    /// Then display the Face Selection Menu. 
     /// </summary>
     /// <param name="options">The options offered to the player</param>
     private void OpenFaceSelectionMenu(List<BlessingEffect> options)
@@ -100,6 +190,9 @@ public class GUIManager : MonoBehaviour
         _faceSelectionMenu.SetActive(true);
     }
 
+    /// <summary>
+    /// Fill the loadout section of the face selection menu based on the player's current loadout
+    /// </summary>
     private void FillFaceSelectionMenuLoadout()
     {
         for (int i = 0; i < 6; ++i)
@@ -146,6 +239,11 @@ public class GUIManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Swap a dice face with a selected option in the Face Selection Menu
+    /// </summary>
+    /// <param name="loadout">id of the face of the loadout you wanna swal</param>
+    /// <param name="option">id of the selected option</param>
     private void SwapLoadoutOption(int loadout, int option)
     {
         _fsmSelected = null;
@@ -155,6 +253,13 @@ public class GUIManager : MonoBehaviour
     }
 
     // Face Selection Menu Buttons (this does not include those in a list as those do weird things)
+
+    /// <summary>
+    /// When the reset button is pressed, pop a Yes/No menu asking the player 
+    /// if they want to discard their choices. If the player then clicks on Accept, 
+    /// reset _fsmTempSelections and close this popup menu. If they instead press on 
+    /// Cancel, just close the popup menu. 
+    /// </summary>
     public void ResetButton()
     {
         _yesNoMenuManager.DisplayYesNoMenu("Are you sure you want to discard your pending changes?", () => {
@@ -165,6 +270,11 @@ public class GUIManager : MonoBehaviour
         }, () => _yesNoMenuManager.CloseYesNoMenu());
     }
 
+    /// <summary>
+    /// When the accept button is pressed, pop a menu that shows the selected options and allow to accept 
+    /// or deny them. If you denie, this popup will simply close, but if you accept, the selections will 
+    /// be applied to the loadout and the entire face selection menu will close, sending you back to gameplay
+    /// </summary>
     public void AcceptButton()
     {
         List<string> confirmationOptionText = new List<string>();
@@ -221,11 +331,20 @@ public class GUIManager : MonoBehaviour
     }
 
     //// Events
+    
+    /// <summary>
+    /// When the player's HP changed, adjust the slider to show
+    /// </summary>
+    /// <param name="newHP">the new value of the player's hp</param>
     private void OnHPChanged(float newHP)
     {
         _hpBar.value = newHP;
     }
 
+    /// <summary>
+    /// When the player's Max HP changes, make the HP Bar smaller or bigger
+    /// </summary>
+    /// <param name="newMaxHP">the new value of the player's max hp</param>
     private void OnMaxHPChanged(float newMaxHP)
     {
         // og scale is 1, so we need a percentage on that scale
@@ -236,6 +355,10 @@ public class GUIManager : MonoBehaviour
     }
 
     //// Getters and Setters
+
+    /// <summary>
+    /// Singleton instance accessor
+    /// </summary>
     public static GUIManager Instance
     {
         get
@@ -244,6 +367,11 @@ public class GUIManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// returns the currently selected Face Selection Menu loadout or option button
+    /// When set, if the previous value was loadout and the new one is option and vice versa, 
+    /// swap
+    /// </summary>
     public Button FSMSelected
     {
         get

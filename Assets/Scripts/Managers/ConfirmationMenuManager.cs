@@ -4,15 +4,28 @@ using System.Collections.Generic;
 using System;
 using TMPro;
 
+/// <summary>
+/// A menu to confirm your dice faces. 
+/// </summary>
 public class ConfirmationMenuManager : MonoBehaviour
 {
-    // these should be the 6 buttons from this menu
+    /// <summary>
+    /// these should be the 6 buttons from this menu
+    /// </summary>
     [SerializeField] private List<Button> _toConfirm;
 
+    /// <summary>
+    /// What to do of the player confirms
+    /// </summary>
     private Action _onYes;
+
+    /// <summary>
+    /// What to do if the player declines
+    /// </summary>
     private Action _onNo;
 
     // Functions
+
     /// <summary>
     /// Fill the menu and diplay it
     /// </summary>
@@ -32,17 +45,27 @@ public class ConfirmationMenuManager : MonoBehaviour
         gameObject.SetActive(true);
     }
 
+    /// <summary>
+    /// Close this menu
+    /// </summary>
     public void CloseSelectionConfirmationMenu()
     {
         gameObject.SetActive(false);
     }
 
     // Handle Buttons
+
+    /// <summary>
+    /// If people click yes, act accordingly
+    /// </summary>
     public void OnYes()
     {
         _onYes();
     }
 
+    /// <summary>
+    /// If people click no, act accordingly
+    /// </summary>
     public void OnNo()
     {
         _onNo();

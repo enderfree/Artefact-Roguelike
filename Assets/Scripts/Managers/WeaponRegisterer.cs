@@ -7,32 +7,56 @@ using UnityEngine;
 public class WeaponRegisterer : MonoBehaviour
 {
     // Fields
+
+    /// <summary>
+    /// Player animator containing the animations related to swinging a sword
+    /// </summary>
     [Header("Animators")]
     [SerializeField] private Animator _swordAnimator;
 
+    /// <summary>
+    /// test weapon prefab
+    /// </summary>
     [Header("Prefabs")]
     [SerializeField] private GameObject _defaultWeaponPrefab;
 
+    /// <summary>
+    /// WeaponRegisterer is a singleton
+    /// </summary>
     private static WeaponRegisterer _instance;
 
     // MonoBehavior
+
+    /// <summary>
+    /// Create Singleton on Enable
+    /// </summary>
     private void OnEnable()
     {
         CreateSingleton();
     }
 
+    /// <summary>
+    /// Destroy Singleton on Disable
+    /// </summary>
     private void OnDisable()
     {
         DestroySingleton();
     }
 
     // Functions
+
+    /// <summary>
+    /// Register movesets and weapons on Init
+    /// </summary>
     public void Init()
     {
         RegisterMovesets();
         RegisterWeapons();
     }
 
+    /// <summary>
+    /// Register the movesets (they are needed for the weapons)
+    /// </summary>
     private void RegisterMovesets()
     {
         // temp to test things before animations are shipped
@@ -40,6 +64,9 @@ public class WeaponRegisterer : MonoBehaviour
         new BowMoveset(null);
     }
 
+    /// <summary>
+    /// register the weapons
+    /// </summary>
     private void RegisterWeapons()
     {
         // temp to test things before animations are shipped
@@ -47,6 +74,9 @@ public class WeaponRegisterer : MonoBehaviour
         new Weapon("Default Bow", WeaponNames.DefaultBow, Moveset.Movesets[MovesetNames.Bow], null, 5f);
     }
 
+    /// <summary>
+    /// Create the singleton instance and prevent the creation of other ones. 
+    /// </summary>
     private void CreateSingleton()
     {
         if (_instance == null)
@@ -59,6 +89,9 @@ public class WeaponRegisterer : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Flush the current singleton instance.
+    /// </summary>
     private void DestroySingleton()
     {
         if (_instance == this)
@@ -68,6 +101,10 @@ public class WeaponRegisterer : MonoBehaviour
     }
 
     // Getters and Setters
+
+    /// <summary>
+    /// Singleton instance accessor
+    /// </summary>
     public static WeaponRegisterer Instance
     {
         get
