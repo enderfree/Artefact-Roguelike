@@ -46,3 +46,4 @@ In there, there should be an invincibility option
 - Enemies are not statebased yet so they may attack you during their death animation. 
 - Values are not final, so feedback will likely get better as we play more and more with it.
 - I don't have an attack buffer, didn't think of it...
+- Don't attack while in the jim. There is no game manager in there. 
