@@ -561,52 +561,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
---- !u!1 &718224511
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 718224513}
-  - component: {fileID: 718224512}
-  m_Layer: 0
-  m_Name: WeaponRegisterer
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &718224512
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 718224511}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 77bc519f6f93f1c4a9f7f6db021f47b0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WeaponRegisterer
-  _swordAnimator: {fileID: 4759583957827215700}
-  _defaultWeaponPrefab: {fileID: 3409926492175524348, guid: 7379582cd622fba46a400c380acab51f, type: 3}
---- !u!4 &718224513
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 718224511}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.39271, y: -1.21699, z: -0.35809}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &755023998
 GameObject:
   m_ObjectHideFlags: 0
@@ -1868,6 +1822,67 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7802149986851235880, guid: da8f976b544aa994c8e61552e2139007, type: 3}
   m_PrefabInstance: {fileID: 2096418251964153410}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &3635945553106403545
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2086400818151355383, guid: c0b71c248c93f9d4381d91c4cc409828, type: 3}
+      propertyPath: m_Name
+      value: WeaponRegisterer
+      objectReference: {fileID: 0}
+    - target: {fileID: 3022809898070905364, guid: c0b71c248c93f9d4381d91c4cc409828, type: 3}
+      propertyPath: _swordAnimator
+      value: 
+      objectReference: {fileID: 4759583957827215700}
+    - target: {fileID: 8204295311438070452, guid: c0b71c248c93f9d4381d91c4cc409828, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -7.39271
+      objectReference: {fileID: 0}
+    - target: {fileID: 8204295311438070452, guid: c0b71c248c93f9d4381d91c4cc409828, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.21699
+      objectReference: {fileID: 0}
+    - target: {fileID: 8204295311438070452, guid: c0b71c248c93f9d4381d91c4cc409828, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.35809
+      objectReference: {fileID: 0}
+    - target: {fileID: 8204295311438070452, guid: c0b71c248c93f9d4381d91c4cc409828, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8204295311438070452, guid: c0b71c248c93f9d4381d91c4cc409828, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8204295311438070452, guid: c0b71c248c93f9d4381d91c4cc409828, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8204295311438070452, guid: c0b71c248c93f9d4381d91c4cc409828, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8204295311438070452, guid: c0b71c248c93f9d4381d91c4cc409828, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8204295311438070452, guid: c0b71c248c93f9d4381d91c4cc409828, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8204295311438070452, guid: c0b71c248c93f9d4381d91c4cc409828, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c0b71c248c93f9d4381d91c4cc409828, type: 3}
 --- !u!95 &4759583957827215700 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 6895217519585327762, guid: da8f976b544aa994c8e61552e2139007, type: 3}
@@ -1947,6 +1962,6 @@ SceneRoots:
   - {fileID: 275141147}
   - {fileID: 1240477762}
   - {fileID: 755024000}
-  - {fileID: 718224513}
+  - {fileID: 3635945553106403545}
   - {fileID: 1039866070}
   - {fileID: 1410216131}
