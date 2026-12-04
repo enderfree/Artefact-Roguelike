@@ -52,6 +52,12 @@ public class Player: MonoBehaviour, IBlessable
     [SerializeField] private float _knockbackPower;
 
     /// <summary>
+    /// Is the player currently invincible
+    /// </summary>
+    [Header("Debug")]
+    [SerializeField] private bool _invincible;
+
+    /// <summary>
     /// The currently equipped weapon
     /// </summary>
     private Weapon _weapon;
@@ -240,6 +246,8 @@ public class Player: MonoBehaviour, IBlessable
         }
         set
         {
+            if (_invincible) return;
+
             if (value <= 0f)
             {
                 _hp = 0f;
