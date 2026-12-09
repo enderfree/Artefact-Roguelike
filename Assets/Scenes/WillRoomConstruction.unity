@@ -464,14 +464,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 734416748317600068, guid: 21162fb9521ca3e47a5a3255e0450ff1, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 72c686dbc5a3cf9428318794546b7bc5, type: 2}
     - target: {fileID: 919132149155446097, guid: 21162fb9521ca3e47a5a3255e0450ff1, type: 3}
       propertyPath: m_Name
-      value: V2_LightAttack2
+      value: AngelDoll
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 21162fb9521ca3e47a5a3255e0450ff1, type: 3}
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: aba95b7bb9279fd4cb5a729d51e2b1fa, type: 2}
+    - target: {fileID: 6266624361702913249, guid: 21162fb9521ca3e47a5a3255e0450ff1, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ceba9daf54b78784cb38341487cfeb70, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
