@@ -114,7 +114,7 @@ public class Player: MonoBehaviour, IBlessable
     /// </summary>
     private void FixedUpdate()
     {
-        ShadowFollow();
+        //ShadowFollow();
     }
 
     // Functions
@@ -342,7 +342,8 @@ public class Player: MonoBehaviour, IBlessable
 
             _weapon = value;
 
-            _weaponInstance = Instantiate(_weapon.Prefab);
+            _weaponInstance = Instantiate(_weapon.Prefab, _weaponHolder.transform);
+            _weaponInstance.transform.Rotate(Vector3.right, 180f);
         }
     }
 

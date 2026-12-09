@@ -444,7 +444,7 @@ public class MyCharacterController : MonoBehaviour, ICharacterController
             if (_heavyAttackPressed != value)
             {
                 _heavyAttackPressed = value;
-
+                return; // heavy currently missing on model
                 if (_heavyAttackPressed)
                 {
                     if (PlayerStats.Weapon.Moveset is SwordMoveset moveset)

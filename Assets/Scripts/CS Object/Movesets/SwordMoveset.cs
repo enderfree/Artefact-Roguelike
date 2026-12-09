@@ -22,7 +22,7 @@ public class SwordMoveset : Moveset
     public void LightAttack()
     {
         OnGoingAttack = AttackTypes.Light;
-        MovesetAnimator.SetTrigger("LightAttack1");
+        MovesetAnimator.SetTrigger("Attack");
     }
 
     /// <summary>
