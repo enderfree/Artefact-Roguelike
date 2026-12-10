@@ -294,7 +294,7 @@ public class MyCharacterController : MonoBehaviour, ICharacterController
 
         _jumpPressed = (JumpAction.action.ReadValue<float>() > 0);
 
-        _sprintPressed = (SprintAction.action.ReadValue<float>() > 0);
+        SprintPressed = (SprintAction.action.ReadValue<float>() > 0);
 
         if (_jumpPressed)
         {
@@ -398,6 +398,22 @@ public class MyCharacterController : MonoBehaviour, ICharacterController
     // My Functions!
     
     // Getters and Setters
+
+    private bool SprintPressed
+    {
+        get
+        {
+            return _sprintPressed;
+        }
+        set
+        {
+            if (_sprintPressed != value)
+            {
+                _sprintPressed = value;
+                PlayerAnimator.SetBool("Moving", _sprintPressed);
+            }
+        }
+    }
 
     /// <summary>
     /// Return if the light attack is currently pressed. 
