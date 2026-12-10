@@ -2351,7 +2351,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7586833664016760090, guid: da8f976b544aa994c8e61552e2139007, type: 3}
       propertyPath: LightAttackCommitLineancy
-      value: 0.1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8934088761187092280, guid: da8f976b544aa994c8e61552e2139007, type: 3}
       propertyPath: m_CollisionDetection
